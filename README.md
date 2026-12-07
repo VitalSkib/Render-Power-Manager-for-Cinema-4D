@@ -17,12 +17,16 @@ The **Render Power Manager** entry at the bottom of Cinema 4D's **Render** menu 
 ## Use
 
 1. Open **Render Settings → Render Power Manager → After Render** and choose **Sleep** or **Shut Down**. The mode resets to **Off** when you open a scene, switch active render presets, or re-enable the plugin. Select Sleep or Shut Down before rendering when you want a power action.
-2. Open Commander with **Shift+C** and run **Render to Picture Viewer (Render Power Manager)**. With **Off**, this calls the native Picture Viewer command. With a power action selected, it checks the output folder and saves a recovery copy of an unsaved or modified render scene before starting.
+2. Start rendering with Cinema 4D’s **Render to Picture Viewer** command (**Shift+R**).
 3. The plugin keeps Windows awake during rendering and for the 30-second countdown. Use **Cancel** or set **After Render** to **Off** to cancel the power action. Save all modified scenes before the countdown ends.
 
 ![Render Power Manager tab beside Output, with the After Render options visible](render-settings.png)
 
-You can assign the Commander command to **Shift+R** in Cinema 4D. The native Picture Viewer button remains available. On a write error it can wait for you to dismiss Cinema 4D’s warning. With the plugin command, tested frame-write errors are logged and the countdown proceeds automatically. Manual render cancellation cancels the power action.
+Manual render cancellation also cancels the power action.
+
+### Optional: unattended rendering
+
+Cinema 4D’s standard command can wait for you to dismiss a file-write warning. For unattended renders, you can instead open Commander (**Shift+C**) and run **Render to Picture Viewer (Render Power Manager)**. With **Sleep** or **Shut Down** selected, this command checks the output folder and saves a recovery copy of the render scene if it has unsaved changes. Tested frame-write errors are logged and the countdown proceeds without a click. With **Off**, this command uses the standard Picture Viewer launch.
 
 ## Compatibility
 
