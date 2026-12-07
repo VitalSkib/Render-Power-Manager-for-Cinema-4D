@@ -2,7 +2,7 @@
 
 # Render Power Manager 1.0.0
 
-Sleep or shut down Windows when a Cinema 4D Picture Viewer render ends.
+Inspired by [Hangover, the Cinema 4D Render Notification Plugin](https://escruz.myportfolio.com/hangover-cinema-4d-notification-plugin), which stopped receiving updates. Render Power Manager brings back automatic sleep and shutdown after rendering. Email notifications are outside its scope.
 
 ## Install
 
