@@ -24,14 +24,12 @@ The **Render Power Manager** entry at the bottom of Cinema 4D's **Render** menu 
 
 Manual render cancellation also cancels the power action.
 
-### Optional: unattended rendering
-
-Cinema 4D’s standard command can wait for you to dismiss a file-write warning. For unattended renders, you can instead open Commander (**Shift+C**) and run **Render to Picture Viewer (Render Power Manager)**. With **Sleep** or **Shut Down** selected, this command checks the output folder and saves a recovery copy of the render scene if it has unsaved changes. Tested frame-write errors are logged and the countdown proceeds without a click. With **Off**, this command uses the standard Picture Viewer launch.
+If Cinema 4D shows a file-write warning, dismiss it to let Cinema 4D report the render result and the plugin start the countdown.
 
 ## Compatibility
 
 Developed on Cinema 4D 2027.1.0 for Windows x64. Standard, Physical and Redshift were checked during development. Arnold and newer Cinema 4D builds have yet to be verified. Render Queue power actions are outside this release.
 
-The diagnostic log is **direct-render.log**. Recovery copies are stored in **Recovery** beside the plugin. Windows can pause shutdown to let you close applications with unsaved work.
+The diagnostic log is **direct-render.log**. Windows can pause shutdown to let you close applications with unsaved work.
 
 
