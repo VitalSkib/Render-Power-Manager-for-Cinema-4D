@@ -1,35 +1,48 @@
-![Render Power Manager](splash.svg)
-
 # Render Power Manager 1.0.0
 
-Inspired by [Hangover, the Cinema 4D Render Notification Plugin](https://escruz.myportfolio.com/hangover-cinema-4d-notification-plugin), which stopped receiving updates. Render Power Manager brings back automatic sleep and shutdown after rendering. Email notifications are outside its scope.
+![Render Power Manager cover](render-power-manager-cover.png)
 
-## Install
+Inspired by [Hangover](https://990adjustments.com/hangover), Erwin Santacruz’s Cinema 4D render notification plugin, which has not received updates for modern Cinema 4D versions. Render Power Manager deliberately focuses on its core idea: saving energy by putting the computer to sleep or shutting it down after rendering.
 
-Download the Windows x64 ZIP from Releases. Close Cinema 4D, extract **Render Power Manager.xdl64** into its user plugins folder, and restart. Replace older copies of Render Power Manager before launching.
+## Features
 
-## Show or hide the tab
+- Automatic Sleep or Shut Down after rendering in Picture Viewer or after the entire Render Queue.
+- Keeps Windows awake while an armed render is in progress.
+- A 30-second countdown with the option to cancel the scheduled power action.
+- Windows notifications with the plugin icon for completed, failed or manually stopped renders with a power action selected.
+- A small, bounded log for diagnostics, stored next to the plugin.
 
-The **Render Power Manager** entry at the bottom of Cinema 4D's **Render** menu is a toggle. Click it to show or hide the tab beside **Output** in **Render Settings**. **On** means the tab is visible. **Off** means it is hidden.
+## Installation
 
-![Render menu with the Render Power Manager On toggle](render-menu.png)
+1. Download the Windows x64 ZIP from Releases.
+2. Close Cinema 4D and extract `Render Power Manager.xdl64` into a `Render Power Manager` folder in your Cinema 4D user plugins directory. Replace any older version.
+3. Start Cinema 4D.
 
-## Use
+## Usage
 
-1. Open **Render Settings → Render Power Manager → After Render** and choose **Sleep** or **Shut Down**. The mode resets to **Off** when you open a scene, switch active render presets, or re-enable the plugin. Select Sleep or Shut Down before rendering when you want a power action.
-2. Start rendering with Cinema 4D’s **Render to Picture Viewer** command (**Shift+R**).
-3. The plugin keeps Windows awake during rendering and for the 30-second countdown. Use **Cancel** or set **After Render** to **Off** to cancel the power action. Save all modified scenes before the countdown ends.
+![Render Power Manager in the Render menu and Render Settings](render-power-manager.png)
 
-![Render Power Manager tab beside Output, with the After Render options visible](render-settings.png)
+1. The **Render Power Manager On/Off** entry in the **Render** menu toggles the visibility of the settings tab. On means it is visible; Off means it is hidden.
+2. In **Render Settings** (`Ctrl+B`), select **Output**, then open the **Render Power Manager** tab.
+3. Choose **Sleep** or **Shut Down** under **After Render**, or choose **Off** to leave the computer running.
+4. Save your open scenes and start **Render to Picture Viewer** (`Shift+R`) as usual.
 
-Manual render cancellation also cancels the power action.
+The plugin keeps Windows awake during rendering. When the render ends, a notification and a 30-second countdown appear. You can cancel the power action in the countdown or switch **After Render** to **Off**. Manually stopping the render cancels the scheduled action. After Render starts at Off when the plugin initializes the active render preset.
 
-If Cinema 4D shows a file-write warning, dismiss it to let Cinema 4D report the render result and the plugin start the countdown.
+## Render Queue
+
+Select **Sleep** or **Shut Down** in the active scene's After Render setting before starting the native Render Queue. One action applies to the entire queue, including projects with different render engines. Rendering continues through failed jobs where Cinema 4D permits it. The countdown starts after all active jobs reach a completed or failed status. Stopping the queue or leaving unfinished jobs cancels the action.
+
+## Render errors
+
+Common English-language Cinema 4D output-path and file-write warnings are handled automatically. The plugin records the error, releases its Windows wake request and starts the countdown once rendering has ended. If a different warning prevents Cinema 4D from reporting completion, the scheduled action may not run. Unsaved scenes can block a power action, and Windows may also ask you to close other applications before shutdown.
 
 ## Compatibility
 
-Developed on Cinema 4D 2027.1.0 for Windows x64. Standard, Physical and Redshift were checked during development. Arnold and newer Cinema 4D builds have yet to be verified. Render Queue power actions are outside this release.
+- Cinema 4D 2027.1.0 or later, Windows 11 x64. Tested on Cinema 4D 2027.1.1.
+- Standard, Physical, Redshift and Arnold checked during development.
+- Supports local Picture Viewer renders and the native Render Queue. macOS and Team Render have not been tested.
 
-The diagnostic log is **direct-render.log**. Windows can pause shutdown to let you close applications with unsaved work.
+## License
 
-
+Freeware. Free for personal and commercial use. The source code is closed and all other rights are reserved. The plugin is provided as is, without warranty.
