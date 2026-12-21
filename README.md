@@ -1,6 +1,6 @@
 # Render Power Manager 1.0.0
 
-![Render Power Manager cover](render-power-manager-cover.png)
+![Render Power Manager cover](resources/render-power-manager-cover.png)
 
 Inspired by [Hangover](https://990adjustments.com/hangover), Erwin Santacruz’s Cinema 4D render notification plugin, which has not received updates for modern Cinema 4D versions. Render Power Manager deliberately focuses on its core idea: saving energy by putting the computer to sleep or shutting it down after rendering.
 
@@ -14,13 +14,13 @@ Inspired by [Hangover](https://990adjustments.com/hangover), Erwin Santacruz’s
 
 ## Installation
 
-1. Download the Windows x64 ZIP from Releases.
+1. Download the Windows x64 ZIP from [Releases](https://github.com/VitalSkib/render-power-manager-releases/releases/latest).
 2. Close Cinema 4D and extract `Render Power Manager.xdl64` into a `Render Power Manager` folder in your Cinema 4D user plugins directory. Replace any older version.
 3. Start Cinema 4D.
 
 ## Usage
 
-![Render Power Manager in the Render menu and Render Settings](render-power-manager.png)
+![Render Power Manager in the Render menu and Render Settings](resources/render-power-manager.png)
 
 1. The **Render Power Manager On/Off** entry in the **Render** menu toggles the visibility of the settings tab. On means it is visible; Off means it is hidden.
 2. In **Render Settings** (`Ctrl+B`), select **Output**, then open the **Render Power Manager** tab.
