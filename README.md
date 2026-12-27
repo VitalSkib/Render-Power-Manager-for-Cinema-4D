@@ -1,4 +1,4 @@
-# Render Power Manager 1.1.0
+# Render Power Manager 1.0.0
 
 ![Render Power Manager cover](resources/render-power-manager-cover.png)
 
@@ -27,7 +27,7 @@ Inspired by [Hangover](https://990adjustments.com/hangover), Erwin Santacruz’s
 1. The **Render Power Manager On/Off** entry in the **Render** menu toggles the visibility of the settings tab. On means it is visible; Off means it is hidden.
 2. In **Render Settings** (`Ctrl+B`), select **Output**, then open the **Render Power Manager** tab.
 3. Choose **Sleep** or **Shut Down** under **After Render**, or choose **Off** to leave the computer running.
-4. Save your open scenes and start **Render to Picture Viewer** (`Shift+R`) as usual.
+4. Save all modified open scenes, including the active scene after choosing the action, and start **Render to Picture Viewer** (`Shift+R`) as usual.
 
 While an armed render is running, the notice offers **OK** to hide it or **Cancel** to cancel the power action while rendering continues. The notice also hides automatically after a short time.
 
@@ -39,9 +39,19 @@ The notice and countdown use native Windows TaskDialog. Dialog Modernizer can gi
 
 Select **Sleep** or **Shut Down** in the active scene's After Render setting before starting the native Render Queue. One action applies to the entire queue, including projects with different render engines. Rendering continues through failed jobs where Cinema 4D permits it. The countdown starts after all active jobs reach a completed or failed status. Stopping the queue or leaving unfinished jobs cancels the action.
 
+## Unsaved scenes
+
+RPM checks open scenes when you choose Sleep or Shut Down and again when rendering starts. If a check fails, **After Render becomes Off** and a warning lists the scenes that need saving. A failed render-start check stops the newly started Picture Viewer render or Render Queue early.
+
+Save the listed scenes, choose the action again, save the active scene, then start rendering again. Saving alone does not re-arm an action that was reset to Off. Saved scenes can stay open; a clean empty scene does not need saving or closing.
+
+Automatic creation, repair and visibility changes of the RPM tab do not mark clean scenes modified. Choosing an action changes a saved project setting, so save the active scene after choosing it.
+
+After a successful startup check, later checks protect against new unsaved edits before the power action. Cancel and Off during a valid render cancel only the power action.
+
 ## Render errors
 
-Common English-language Cinema 4D output-path and file-write warnings are handled automatically. The plugin records the error, releases its Windows wake request and starts the countdown once rendering has ended. If a different warning prevents Cinema 4D from reporting completion, the scheduled action may not run. Unsaved scenes can block a power action, and Windows may also ask you to close other applications before shutdown.
+Common English-language Cinema 4D output-path and file-write warnings are handled automatically. The plugin records the error, releases its Windows wake request and starts the countdown once rendering has ended. If a different warning prevents Cinema 4D from reporting completion, the scheduled action may not run. Windows may also ask you to close other applications before shutdown.
 
 ## Compatibility
 
@@ -49,14 +59,13 @@ Common English-language Cinema 4D output-path and file-write warnings are handle
 - Standard, Physical, Redshift and Arnold checked during development.
 - Supports local Picture Viewer renders and the native Render Queue. macOS and Team Render have not been tested.
 
-## Changes in 1.1.0
+## Current 1.0.0 update
 
-- Replaced both custom Cinema 4D dialogs with native Windows TaskDialog.
-- Preserved OK, Cancel, the notice timeout and the 30-second countdown.
-- Fixed missed completion of very short Render Queue jobs, including reruns of an already completed job.
-- Disabling a completed queue entry without rendering does not start a countdown.
-
-The normal 1.1.0 build loaded successfully in Cinema 4D 2027.1.1 with all plugin components registered. Native Render Queue completion and the full 30-second countdown were verified for both Shut Down and Sleep.
+- Native Windows TaskDialog for the render notice, countdown and warnings.
+- Early validation of unsaved scenes, immediate Off on failure and early stopping of rejected render starts.
+- Automatic repair of the RPM settings tab in older scenes without marking clean scenes modified.
+- Reliable detection of short Render Queue jobs and repeated runs.
+- Separate Standard, Redshift and Arnold test scenes with relative output paths, available with the release.
 
 ## License
 
