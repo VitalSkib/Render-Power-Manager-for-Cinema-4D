@@ -65,7 +65,6 @@ Common English-language Cinema 4D output-path and file-write warnings are handle
 - Early validation of unsaved scenes, immediate Off on failure and early stopping of rejected render starts.
 - Automatic repair of the RPM settings tab in older scenes without marking clean scenes modified.
 - Reliable detection of short Render Queue jobs and repeated runs.
-- Separate Standard, Redshift and Arnold test scenes with relative output paths, available with the release.
 
 ## License
 
