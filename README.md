@@ -56,7 +56,7 @@ Common English-language Cinema 4D output-path and file-write warnings are handle
 - Fixed missed completion of very short Render Queue jobs, including reruns of an already completed job.
 - Disabling a completed queue entry without rendering does not start a countdown.
 
-The dialog and short-queue changes were checked in Cinema 4D 2027.1.1 using a SAFE build with real power actions disabled. The normal release was compiled from the same plugin source; actual shutdown and sleep were not executed during this update.
+The normal 1.1.0 build loaded successfully in Cinema 4D 2027.1.1 with all plugin components registered. Native Render Queue completion and the full 30-second countdown were verified for both Shut Down and Sleep.
 
 ## License
 
