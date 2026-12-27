@@ -31,13 +31,13 @@ Inspired by [Hangover](https://990adjustments.com/hangover), Erwin Santacruz’s
 
 While an armed render is running, the notice offers **OK** to hide it or **Cancel** to cancel the power action while rendering continues. The notice also hides automatically after a short time.
 
-The plugin keeps Windows awake during rendering. When the render ends, a notification and a 30-second countdown appear. You can cancel the power action in the countdown or switch **After Render** to **Off**. Manually stopping the render cancels the scheduled action. After Render starts at Off when the plugin initializes the active render preset.
+The plugin keeps Windows awake during rendering. When the render ends, a notification and a 30-second countdown appear. You can cancel the power action in the countdown or switch **After Render** to **Off**. Manually stopping the render cancels the scheduled action. The selected After Render action is preserved when scenes or render presets are activated and after an action completes. New settings start at Off.
 
 The notice and countdown use native Windows TaskDialog. Dialog Modernizer can give them a modern appearance when installed; it is optional.
 
 ## Render Queue
 
-Select **Sleep** or **Shut Down** in the active scene's After Render setting before starting the native Render Queue. One action applies to the entire queue, including projects with different render engines. Rendering continues through failed jobs where Cinema 4D permits it. The countdown starts after all active jobs reach a completed or failed status. Stopping the queue or leaving unfinished jobs cancels the action.
+Select **Sleep** or **Shut Down** in the active scene's After Render setting, save all modified scenes, then start the native Render Queue using its own Render control. Use absolute output paths for queued jobs. The setting is read from the active scene; it does not need to match across the queued project files. One action applies to the entire queue, including projects with different render engines. Rendering continues through failed jobs where Cinema 4D permits it. The countdown starts after all active jobs reach a completed or failed status. Stopping the queue or leaving unfinished jobs cancels the action.
 
 ## Unsaved scenes
 
